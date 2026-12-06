@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>カフェ そらいろ｜千葉市中央区の自家焙煎コーヒーと焼きたてパンの店</title>
+<style>
+  :root{
+    --brown-dark:#4a3020;
+    --brown-deep:#261810;
+    --ink:#2b2018;
+    --sub:#5c4634;
+    --cream:#faf0e2;
+    --cream-light:#fffaf0;
+    --caramel:#d88a3c;
+    --caramel-dark:#b26628;
+    --line-green:#06c755;
+    --paper:#f3e7d3;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.7;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:480px;margin:0 auto;background:var(--cream-light);box-shadow:0 0 24px rgba(38,24,16,.15);}
+
+  /* ===== ヘッダー ===== */
+  header{
+    position:sticky;top:0;z-index:10;
+    background:rgba(38,24,16,.96);
+    color:var(--cream);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:12px 16px;
+  }
+  .logo{display:flex;align-items:center;gap:10px;}
+  .logo-mark{
+    width:34px;height:34px;border-radius:50%;
+    background:var(--cream);
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;
+  }
+  .logo-name{font-size:17px;font-weight:700;letter-spacing:.08em;}
+  .logo-sub{font-size:10px;color:#ffe8c8;letter-spacing:.2em;}
+  nav{display:flex;gap:14px;font-size:12px;}
+  nav a{color:var(--cream);text-decoration:none;opacity:.9;}
+
+  /* ===== ヒーロー ===== */
+  .hero{
+    background:linear-gradient(160deg,var(--brown-dark) 0%,var(--brown-deep) 100%);
+    color:var(--cream);
+    text-align:center;
+    padding:44px 24px 40px;
+    position:relative;overflow:hidden;
+  }
+  .hero::before,.hero::after{
+    content:"";position:absolute;border-radius:50%;
+    background:radial-gradient(circle,rgba(216,138,60,.35) 0%,rgba(216,138,60,0) 70%);
+  }
+  .hero::before{width:260px;height:260px;top:-110px;right:-80px;}
+  .hero::after{width:200px;height:200px;bottom:-90px;left:-60px;}
+  .hero-kicker{color:var(--caramel);font-size:11px;letter-spacing:.35em;margin-bottom:14px;}
+  .hero h1{font-size:34px;letter-spacing:.12em;line-height:1.3;margin-bottom:14px;}
+  .hero p{font-size:14px;color:#ffe8c8;line-height:1.9;}
+  /* CSSで描くコーヒーカップ */
+  .cup-scene{margin:30px auto 6px;width:170px;height:120px;position:relative;}
+  .saucer{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:150px;height:20px;background:#785435;border-radius:50%;}
+  .cup{position:absolute;bottom:20px;left:50%;transform:translateX(-58%);width:96px;height:64px;background:var(--cream-light);border-radius:6px 6px 44px 44px;}
+  .cup::before{content:"";position:absolute;top:6px;left:7px;right:7px;height:20px;background:#6f4223;border-radius:50%;}
+  .cup::after{content:"";position:absolute;top:14px;right:-26px;width:30px;height:26px;border:9px solid var(--cream-light);border-left:none;border-radius:0 20px 20px 0;}
+  .steam{position:absolute;bottom:96px;width:7px;height:30px;border-radius:50%;background:linear-gradient(to top,rgba(255,244,224,0),rgba(255,244,224,.85));}
+  .steam.s1{left:66px;}
+  .steam.s2{left:84px;height:38px;}
+  .steam.s3{left:102px;}
+  .hero-hours{
+    display:inline-block;margin-top:18px;padding:7px 18px;
+    border:1px solid rgba(255,232,200,.5);border-radius:999px;
+    font-size:12.5px;color:#ffe8c8;letter-spacing:.06em;
+  }
+
+  /* ===== セクション共通 ===== */
+  section{padding:34px 22px 6px;}
+  .sec-head{text-align:center;margin-bottom:20px;}
+  .sec-kicker{color:var(--caramel-dark);font-size:10.5px;letter-spacing:.35em;}
+  .sec-title{font-size:21px;letter-spacing:.1em;margin-top:4px;}
+  .sec-title::after{content:"";display:block;width:38px;height:2px;background:var(--caramel);margin:10px auto 0;}
+
+  /* ===== お知らせ ===== */
+  .news{
+    background:#fff;border:1px solid #ecd9ba;border-radius:12px;
+    padding:16px 18px;display:flex;gap:12px;align-items:flex-start;
+  }
+  .news-badge{
+    flex:none;background:var(--caramel);color:#fff;font-size:11px;font-weight:700;
+    padding:3px 10px;border-radius:999px;letter-spacing:.08em;margin-top:2px;
+  }
+  .news-body{font-size:13.5px;}
+  .news-date{color:var(--sub);font-size:11.5px;}
+  .news-body strong{display:block;font-size:14.5px;margin:2px 0;}
+
+  /* ===== メニュー ===== */
+  .menu-cat{
+    font-size:15px;font-weight:700;letter-spacing:.12em;color:var(--brown-dark);
+    border-left:4px solid var(--caramel);padding-left:10px;margin:22px 0 6px;
+  }
+  .menu-item{
+    display:flex;align-items:baseline;gap:8px;
+    padding:11px 2px;border-bottom:1px dashed #e0cba6;
+  }
+  .menu-item:last-child{border-bottom:none;}
+  .menu-name{font-size:14.5px;font-weight:600;}
+  .menu-desc{display:block;font-size:11.5px;color:var(--sub);font-weight:400;margin-top:1px;}
+  .menu-dots{flex:1;}
+  .menu-price{font-size:14.5px;font-weight:700;color:var(--caramel-dark);white-space:nowrap;}
+  .menu-note{font-size:11.5px;color:var(--sub);text-align:center;margin-top:12px;}
+
+  /* ===== 店舗情報 ===== */
+  .info-table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  .info-table th,.info-table td{padding:11px 8px;border-bottom:1px solid #ecd9ba;text-align:left;vertical-align:top;}
+  .info-table th{width:32%;color:var(--brown-dark);letter-spacing:.06em;white-space:nowrap;}
+  .info-table tr:last-child th,.info-table tr:last-child td{border-bottom:none;}
+
+  /* ===== アクセス（デザイン要素の地図） ===== */
+  .map{
+    background:#efe3cb;border-radius:14px;padding:18px 14px 14px;position:relative;overflow:hidden;
+  }
+  .map-road{position:absolute;background:#fffdf7;border-radius:6px;}
+  .map-river{position:absolute;background:#bcd6e8;border-radius:50%;}
+  .map-pin{
+    position:relative;margin:6px auto 4px;width:44px;height:44px;
+    background:#c8502e;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .map-pin::after{content:"";width:19px;height:19px;background:var(--cream-light);border-radius:50%;}
+  .map-shop{text-align:center;font-weight:700;font-size:14.5px;color:var(--brown-dark);}
+  .map-route{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-top:14px;font-size:12px;color:var(--sub);
+  }
+  .map-route .st{background:#fff;border:1px solid #d9c49c;border-radius:8px;padding:5px 10px;font-weight:600;color:var(--ink);}
+  .map-route .arrow{flex:1;text-align:center;color:var(--caramel-dark);font-size:11px;letter-spacing:.1em;}
+
+  /* ===== SNS導線 ===== */
+  .cta{padding:30px 22px 8px;}
+  .cta a{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    text-decoration:none;font-weight:700;font-size:15.5px;
+    padding:15px;border-radius:12px;margin-bottom:12px;letter-spacing:.05em;
+  }
+  .cta-line{background:var(--line-green);color:#fff;box-shadow:0 4px 12px rgba(6,199,85,.35);}
+  .cta-insta{background:linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);color:#fff;box-shadow:0 4px 12px rgba(220,39,103,.3);}
+  .cta small{display:block;text-align:center;font-size:11.5px;color:var(--sub);margin-top:2px;}
+
+  /* ===== フッター ===== */
+  footer{
+    margin-top:30px;background:var(--brown-deep);color:#d9c6ac;
+    text-align:center;padding:26px 20px 30px;font-size:12px;
+  }
+  footer .f-name{font-size:16px;color:var(--cream);letter-spacing:.12em;margin-bottom:8px;}
+  footer .sample{
+    margin-top:16px;padding-top:14px;border-top:1px solid rgba(217,198,172,.25);
+    font-size:10.5px;color:#a68f6d;letter-spacing:.06em;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">
+      <div class="logo-mark">☕</div>
+      <div>
+        <div class="logo-name">カフェ そらいろ</div>
+        <div class="logo-sub">CAFE SORAIRO</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#menu">メニュー</a>
+      <a href="#info">店舗情報</a>
+      <a href="#access">アクセス</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="hero-kicker">CHIBA ・ SOGA</div>
+    <h1>カフェ そらいろ</h1>
+    <p>自家焙煎コーヒーと焼きたてパンの小さな店。<br>一杯ずつハンドドリップでお淹れします。</p>
+    <div class="cup-scene">
+      <div class="steam s1"></div><div class="steam s2"></div><div class="steam s3"></div>
+      <div class="cup"></div>
+      <div class="saucer"></div>
+    </div>
+    <div class="hero-hours">営業時間 9:00 – 18:00（火曜定休）</div>
+  </div>
+
+  <section>
+    <div class="sec-head">
+      <div class="sec-kicker">NEWS</div>
+      <h2 class="sec-title">お知らせ</h2>
+    </div>
+    <div class="news">
+      <div class="news-badge">NEW</div>
+      <div class="news-body">
+        <span class="news-date">2026.12.05</span>
+        <strong>季節限定「冬のフルーツタルト」が始まりました</strong>
+        いちごと柑橘をのせた冬限定タルトです。毎朝焼きたて・数量限定のため、売り切れの際はご容赦ください。
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="sec-head">
+      <div class="sec-kicker">MENU</div>
+      <h2 class="sec-title">メニュー・料金</h2>
+    </div>
+
+    <div class="menu-cat">ドリンク</div>
+    <div class="menu-item"><div><span class="menu-name">自家焙煎ブレンド</span><span class="menu-desc">看板メニュー。ハンドドリップで一杯ずつ</span></div><span class="menu-dots"></span><span class="menu-price">¥550</span></div>
+    <div class="menu-item"><div><span class="menu-name">カフェラテ</span><span class="menu-desc">ミルクの甘みとエスプレッソの香り</span></div><span class="menu-dots"></span><span class="menu-price">¥600</span></div>
+    <div class="menu-item"><div><span class="menu-name">エスプレッソ</span><span class="menu-desc">深煎り豆の濃厚な一杯（シングル）</span></div><span class="menu-dots"></span><span class="menu-price">¥450</span></div>
+    <div class="menu-item"><div><span class="menu-name">自家製レモネード</span><span class="menu-desc">国産レモンとはちみつの爽やかな甘さ</span></div><span class="menu-dots"></span><span class="menu-price">¥520</span></div>
+    <div class="menu-item"><div><span class="menu-name">季節のハーブティー</span><span class="menu-desc">今月はカモミール＆オレンジピール</span></div><span class="menu-dots"></span><span class="menu-price">¥500</span></div>
+
+    <div class="menu-cat">フード・スイーツ</div>
+    <div class="menu-item"><div><span class="menu-name">フルーツタルト</span><span class="menu-desc">季節限定。毎朝焼きたて・数量限定</span></div><span class="menu-dots"></span><span class="menu-price">¥680</span></div>
+    <div class="menu-item"><div><span class="menu-name">本日のキッシュ</span><span class="menu-desc">日替わりの具材で焼き上げます</span></div><span class="menu-dots"></span><span class="menu-price">¥750</span></div>
+    <div class="menu-item"><div><span class="menu-name">あんバタートースト</span><span class="menu-desc">自家製パンと粒あんの人気メニュー</span></div><span class="menu-dots"></span><span class="menu-price">¥580</span></div>
+    <div class="menu-item"><div><span class="menu-name">焼きたてクロワッサン</span><span class="menu-desc">バターの香り広がるサクサク食感</span></div><span class="menu-dots"></span><span class="menu-price">¥320</span></div>
+    <div class="menu-item"><div><span class="menu-name">ベイクドチーズケーキ</span><span class="menu-desc">コーヒーとの相性抜群の定番</span></div><span class="menu-dots"></span><span class="menu-price">¥620</span></div>
+
+    <p class="menu-note">※ 価格はすべて税込です。フードとドリンクのセットで100円引き。</p>
+  </section>
+
+  <section id="info">
+    <div class="sec-head">
+      <div class="sec-kicker">INFORMATION</div>
+      <h2 class="sec-title">店舗情報</h2>
+    </div>
+    <table class="info-table">
+      <tr><th>営業時間</th><td>9:00 – 18:00（ラストオーダー 17:30）</td></tr>
+      <tr><th>定休日</th><td>火曜日</td></tr>
+      <tr><th>住所</th><td>〒260-0000 千葉市中央区○○ 1-2-3（架空）</td></tr>
+      <tr><th>電話</th><td>043-000-0000（架空）</td></tr>
+      <tr><th>席数</th><td>14席（カウンター4席／テーブル10席）</td></tr>
+      <tr><th>設備</th><td>Wi-Fi・電源あり／テイクアウト可</td></tr>
+    </table>
+  </section>
+
+  <section id="access">
+    <div class="sec-head">
+      <div class="sec-kicker">ACCESS</div>
+      <h2 class="sec-title">アクセス</h2>
+    </div>
+    <div class="map">
+      <div class="map-road" style="top:0;left:38%;width:14px;height:100%;"></div>
+      <div class="map-road" style="top:56%;left:0;width:100%;height:12px;"></div>
+      <div class="map-river" style="top:-40px;right:-50px;width:150px;height:110px;"></div>
+      <div class="map-pin"></div>
+      <div class="map-shop">カフェ そらいろ</div>
+      <div class="map-route">
+        <span class="st">蘇我駅（架空）</span>
+        <span class="arrow">― 徒歩約3分 ―▶</span>
+        <span class="st">カフェ そらいろ</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta">
+    <a class="cta-line" href="https://lin.ee/81U4RNy" target="_blank" rel="noopener">💬 LINEで友だち追加</a>
+    <small>友だち追加で「ドリンク1杯無料」クーポンをプレゼント中</small>
+    <a class="cta-insta" href="#" style="margin-top:16px;">📷 Instagramはこちら</a>
+    <small>季節メニューや焼きたての様子を発信しています</small>
+  </div>
+
+  <footer>
+    <div class="f-name">カフェ そらいろ</div>
+    千葉市中央区○○ 1-2-3（架空）／ 9:00 – 18:00・火曜定休
+    <div class="sample">SAMPLE ― 架空の店舗によるデモです。店名・住所・電話番号・価格はすべて架空の設定です。</div>
+  </footer>
+
+</div>
+</body>
+</html>
